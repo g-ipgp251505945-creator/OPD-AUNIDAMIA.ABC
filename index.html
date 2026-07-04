@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objek Pembelajaran Digital (OPD) - Alat Berfikir Cemerlang (ABC)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. REKA BENTUK GLOBAL & PALET WARNA (THEMING SYSTEM)
+           ========================================================================== */
+        :root {
+            --cream: #FFF8F3;
+            --blush-pink: #FADADD;
+            --sage-green: #D8E8D2;
+            --lavender: #E8E2F8;
+            --beige: #F5EBE6;
+            --white: #FFFFFF;
+            --dusty-rose: #EFC9D2;
+            --charcoal: #332C2B;
+            --muted-brown: #6B5E5C;
+            --shadow-soft: 0 10px 30px rgba(239, 201, 210, 0.3);
+            --shadow-card: 0 15px 35px rgba(74, 62, 61, 0.05);
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --font-sans: 'Poppins', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--charcoal);
+            font-weight: 700;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--cream);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--white);
+            border-top: 5px solid var(--dusty-rose);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--muted-brown);
+            letter-spacing: 1px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating Flowers Decoration */
+        .floral-bg {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.35;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .floral-1 { top: 10%; left: -5%; font-size: 8rem; color: var(--blush-pink); }
+        .floral-2 { bottom: 15%; right: -5%; font-size: 10rem; color: var(--lavender); animation-delay: 2s; }
+        .floral-3 { top: 60%; left: 5%; font-size: 6rem; color: var(--sage-green); animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        /* ==========================================================================
+           2. SISTEM NAVIGASI & BREADCRUMBS
+           ========================================================================== */
+        header {
+            background: rgba(255, 248, 243, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo i {
+            font-size: 1.5rem;
+            color: var(--dusty-rose);
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--muted-brown);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-links a:hover, .navbar-links a.active-nav {
+            background-color: var(--white);
+            color: var(--charcoal);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        /* Breadcrumb Section */
+        .breadcrumb-wrapper {
+            max-width: 1200px;
+            margin: 20px auto 0 auto;
+            padding: 0 25px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            font-size: 0.85rem;
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-card);
+            display: inline-flex;
+            gap: 8px;
+        }
+
+        .breadcrumb li a {
+            text-decoration: none;
+            color: var(--dusty-rose);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .breadcrumb li a:hover {
+            color: var(--charcoal);
+        }
+
+        .breadcrumb li::after {
+            content: "\f105";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--muted-brown);
+            margin-left: 8px;
+        }
+
+        .breadcrumb li:last-child::after {
+            content: "";
+        }
+
+        .breadcrumb li:last-child {
+            color: var(--muted-brown);
+        }
+
+        /* ==========================================================================
+           3. STRUKTUR UTAMA ELEMEN RIPPLE BUTTON & KOMPONEN
+           ========================================================================== */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dusty-rose), var(--blush-pink));
+            color: var(--charcoal);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(239, 201, 210, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--charcoal);
+            border: 1px solid rgba(239, 201, 210, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: var(--beige);
+            transform: translateY(-2px);
+        }
+
+        .ripple-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           4. HOMEPAGE & SISTEM KAD MODUL
+           ========================================================================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+            min-height: calc(100vh - 250px);
+        }
+
+        .page-container {
+            display: none;
+        }
+
+        .page-container.active-page {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 80px 20px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h2 {
+            font-size: 1.6rem;
+            color: var(--dusty-rose);
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--muted-brown);
+            margin-bottom: 20px;
+        }
+
+        /* Grid System Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .abc-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px 30px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .abc-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(250, 218, 221, 0.4), rgba(232, 226, 248, 0.4));
+            transition: var(--transition-smooth);
+        }
+
+        .abc-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 62, 61, 0.08);
+            background: var(--white);
+        }
+
+        .abc-card:hover::before {
+            transform: scale(1.8);
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dusty-rose);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        .abc-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .abc-card p {
+            font-size: 0.92rem;
+            color: var(--muted-brown);
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        /* Specific card icons backgrounds */
+        .card-1 { border-left: 5px solid var(--blush-pink); }
+        .card-2 { border-left: 5px solid var(--sage-green); }
+        .card-3 { border-left: 5px solid var(--lavender); }
+        .card-4 { border-left: 5px solid var(--dusty-rose); }
+
+        /* ==========================================================================
+           5. REKA BENTUK HALAMAN TEORI (PAGES CONTENT)
+           ========================================================================== */
+        .page-header-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(245,235,230,0.5));
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .page-header-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .page-header-box .sub-heading {
+            font-size: 1.1rem;
+            color: var(--dusty-rose);
+            font-weight: 500;
+        }
+
+        .theory-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .theory-layout { grid-template-columns: 1fr; }
+        }
+
+        .theory-main-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .content-section {
+            margin-bottom: 35px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--charcoal);
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 8px;
+        }
+
+        .content-section h3 i {
+            color: var(--dusty-rose);
+            font-size: 1.2rem;
+        }
+
+        .content-section p, .content-section ul {
+            font-size: 0.98rem;
+            color: var(--muted-brown);
+        }
+
+        .content-section ul {
+            padding-left: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 10px;
+        }
+
+        .pdp-box {
+            background-color: var(--cream);
+            border-left: 4px solid var(--dusty-rose);
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-top: 15px;
+        }
+
+        .pdp-box strong {
+            color: var(--charcoal);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sticky-sidebar {
+            position: sticky;
+            top: 100px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .sidebar-action-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Bottom Step Navigation Button Wrapper */
+        .step-navigation-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Infografik Piramid Bloom Terbina CSS */
+        .pyramid-wrapper {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .bloom-pyramid {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pyramid-tier {
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--charcoal);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .pyramid-tier:hover {
+            transform: scale(1.02);
+        }
+
+        .tier-6 { width: 50%; margin: 0 auto; background-color: #FADADD; }
+        .tier-5 { width: 60%; margin: 0 auto; background-color: #F3E1E4; }
+        .tier-4 { width: 70%; margin: 0 auto; background-color: #E8E2F8; }
+        .tier-3 { width: 80%; margin: 0 auto; background-color: #E0DCED; }
+        .tier-2 { width: 90%; margin: 0 auto; background-color: #D8E8D2; }
+        .tier-1 { width: 100%; margin: 0 auto; background-color: #CEDDD8; }
+
+        /* ==========================================================================
+           6. SUBPAGE INTERAKTIF KUIZ & PROGRESS BAR
+           ========================================================================== */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .quiz-status-bar {
+            background: var(--cream);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-status-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(239, 201, 210, 0.3);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blush-pink), var(--dusty-rose));
+            border-radius: 30px;
+            transition: width 0.4s ease;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: var(--cream);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .option-label:hover {
+            background: var(--white);
+            border-color: var(--blush-pink);
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: var(--dusty-rose);
+            width: 17px;
+            height: 17px;
+        }
+
+        .score-view-box {
+            text-align: center;
+            padding: 30px;
+            background: var(--lavender);
+            border-radius: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .score-num {
+            font-size: 3rem;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        /* ==========================================================================
+           7. SUBPAGE PENILAIAN & BORANG RESPONS
+           ========================================================================== */
+        .assessment-container {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .activity-prompt {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .activity-prompt h4 {
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .input-group textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px 20px;
+            border-radius: 16px;
+            border: 1px solid #E2D3D1;
+            background: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            color: var(--charcoal);
+            resize: vertical;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group textarea:focus {
+            outline: none;
+            background: var(--white);
+            border-color: var(--dusty-rose);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* ==========================================================================
+           8. MODAL NOTIFIKASI POPUP (FRONTEND FEEDBACK)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(51, 44, 43, 0.4);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.modal-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            transform: scale(0.85);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.modal-open .modal-window {
+            transform: scale(1);
+        }
+
+        .modal-icon-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: var(--sage-green);
+            color: var(--charcoal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin: 0 auto 20px auto;
+        }
+
+        .modal-window h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-window p {
+            font-size: 0.95rem;
+            color: var(--muted-brown);
+            margin-bottom: 25px;
+        }
+
+        /* ==========================================================================
+           9. FOOTER STRUKTUR DATA METADATA
+           ========================================================================== */
+        footer {
+            background: var(--white);
+            border-top: 1px solid rgba(239, 201, 210, 0.4);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .footer-tag {
+            font-size: 0.88rem;
+            color: var(--dusty-rose);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: var(--muted-brown);
+        }
+
+        /* Responsive Mobile Breakpoints */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cream);
+                padding: 20px;
+                border-bottom: 1px solid var(--glass-border);
+                box-shadow: var(--shadow-card);
+                gap: 10px;
+            }
+            .navbar-links.mobile-open { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .page-header-box { padding: 25px; }
+            .theory-main-card, .quiz-container, .assessment-container { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">Memuatkan OPD...</div>
+    </div>
+
+    <div class="floral-bg floral-1"><i class="fa-solid fa-spa"></i></div>
+    <div class="floral-bg floral-2"><i class="fa-solid fa-seedling"></i></div>
+    <div class="floral-bg floral-3"><i class="fa-solid fa-leaf"></i></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo" onclick="showPage('home')">
+                <i class="fa-solid fa-florin-sign"></i>
+                <span class="brand-title">OPD Pembelajaran</span>
+            </a>
+            <div class="menu-toggle" onclick="toggleMobileNav()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="navbar-links" id="nav-menu">
+                <li><a href="#" id="nav-home" onclick="showPage('home')">🏠 Home</a></li>
+                <li><a href="#" id="nav-abc1" onclick="showPage('abc1')">ABC 1</a></li>
+                <li><a href="#" id="nav-abc2" onclick="showPage('abc2')">ABC 2</a></li>
+                <li><a href="#" id="nav-abc3" onclick="showPage('abc3')">ABC 3</a></li>
+                <li><a href="#" id="nav-abc4" onclick="showPage('abc4')">ABC 4</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="breadcrumb-wrapper">
+        <ul class="breadcrumb" id="breadcrumb-list">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li id="breadcrumb-active">Dashboard</li>
+        </ul>
+    </div>
+
+    <main>
+
+        <div id="page-home" class="page-container">
+            <div class="hero">
+                <h1>OBJEK PEMBELAJARAN DIGITAL (OPD)</h1>
+                <h2>Alat Berfikir Cemerlang (ABC)</h2>
+                <p>Ekosistem instruksional digital yang direka untuk melatih serta meningkatkan tahap kemahiran berfikir aras tinggi (KBAT) pelajar secara sistematik, interaktif dan estetik melalui sastera pengajaran Bahasa Melayu.</p>
+                <button class="btn btn-primary" onclick="showPage('abc1')">Mula Meneroka Modul <i class="fa-solid fa-circle-arrow-right"></i></button>
+            </div>
+
+            <div class="card-grid">
+                <div class="abc-card card-1">
+                    <div>
+                        <div class="card-meta">ABC 1</div>
+                        <h3>SWOT</h3>
+                        <p>Analisis berstruktur mengenai Kekuatan (Strengths), Kelemahan (Weaknesses), Peluang (Opportunities), dan Ancaman (Threats).</p>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="showPage('abc1')">TEROKAI <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="abc-card card-2">
+                    <div>
+                        <div class="card-meta">ABC 2</div>
+                        <h3>PAL</h3>
+                        <p>Alat berfikir berfokuskan kausaliti untuk mengupas rantaian Punca, Akibat, serta Langkah penyelesaian isu.</p>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="showPage('abc2')">TEROKAI <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="abc-card card-3">
+                    <div>
+                        <div class="card-meta">ABC 3</div>
+                        <h3>PMI</h3>
+                        <p>Sistem penilaian idea kritis bagi meneliti elemen Kebaikan (Plus), Keburukan (Minus), dan Menarik (Interesting).</p>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="showPage('abc3')">TEROKAI <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="abc-card card-4">
+                    <div>
+                        <div class="card-meta">ABC 4</div>
+                        <h3>SMB</h3>
+                        <p>Soalan Mendaki Bukit yang dikonseptualisasikan bersandarkan taksonomi kognitif hierarki Bloom.</p>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="showPage('abc4')">TEROKAI <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-abc1" class="page-container">
+            <div class="page-header-box">
+                <h2>ABC 1: Analisis SWOT</h2>
+                <div class="sub-heading">Kekuatan • Kelemahan • Peluang • Ancaman</div>
+            </div>
+            <div class="theory-layout">
+                <div class="theory-main-card">
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-compass"></i> Maksud & Objektif SWOT</h3>
+                        <p>Analisis SWOT merupakan kerangka berfikir strategik yang diadaptasi ke dalam pendidikan bagi membolehkan pelajar mencerakin sesuatu entiti, watak, situasi atau rencana ke dalam empat dimensi penilaian holistik.</p>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-layer-group"></i> Komponen SWOT</h3>
+                        <ul>
+                            <li><strong>S (Strengths / Kekuatan):</strong> Atribut dalaman yang positif dan memberikan kelebihan.</li>
+                            <li><strong>W (Weaknesses / Kelemahan):</strong> Faktor kekangan atau kekurangan dalaman yang perlu diperbaiki.</li>
+                            <li><strong>O (Opportunities / Peluang):</strong> Faktor persekitaran luaran yang boleh dimanfaatkan untuk kejayaan.</li>
+                            <li><strong>T (Threats / Ancaman):</strong> Cabaran atau elemen risiko luaran yang boleh membantutkan kemajuan.</li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-sliders"></i> Cara Penggunaan</h3>
+                        <p>Pelajar membaca petikan rencana atau meneliti perwatakan sebuah novel, kemudian membahagikan dapatan ulasan mereka ke dalam empat kuadran grid SWOT bagi merangka pelan penulisan rumusan yang komprehensif.</p>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-graduation-cap"></i> Contoh dalam PdP Bahasa Melayu</h3>
+                        <div class="pdp-box">
+                            <strong>Tema: Amalan Kitar Semula Rencana Komuniti</strong>
+                            <p><em>Kekuatan:</em> Masyarakat mempunyai semangat kejiranan yang tinggi.<br>
+                            <em>Kelemahan:</em> Kurang penyediaan tong kitar semula yang mengikut kategori warna.<br>
+                            <em>Peluang:</em> Pihak swasta menawarkan ganjaran kewangan digital bagi pengumpulan sisa plastik.<br>
+                            <em>Ancaman:</em> Kempen kesedaran yang bermusim mengurangkan komitmen jangka panjang.</p>
+                        </div>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-star"></i> Kepentingan</h3>
+                        <p>Membantu pelajar menghasilkan esei atau hujah bahasan yang matang kerana ia mengajar mereka melihat pro dan kontra sesuatu isu secara saksama, mengelakkan kecenderungan hujah berat sebelah.</p>
+                    </div>
+                    <div class="step-navigation-footer">
+                        <button class="btn btn-secondary" onclick="showPage('home')"><i class="fa-solid fa-house"></i> Kembali ke Home</button>
+                        <button class="btn btn-primary" onclick="showPage('abc2')">Berikutnya: ABC 2 <i class="fa-solid fa-angles-right"></i></button>
+                    </div>
+                </div>
+                <div class="sticky-sidebar">
+                    <div class="sidebar-action-title">Aktiviti Modul</div>
+                    <div class="sidebar-buttons">
+                        <button class="btn btn-primary btn-full" onclick="openQuizSubpage('abc1')">📘 KUIZ INTERAKTIF</button>
+                        <button class="btn btn-secondary btn-full" onclick="openAssessmentSubpage('abc1')">📝 PENILAIAN AMALI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-abc2" class="page-container">
+            <div class="page-header-box">
+                <h2>ABC 2: Formula PAL</h2>
+                <div class="sub-heading">Punca • Akibat • Langkah</div>
+            </div>
+            <div class="theory-layout">
+                <div class="theory-main-card">
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-compass"></i> Maksud & Fungsi PAL</h3>
+                        <p>PAL ialah alat berfikir linear yang direka untuk memudahkan pelajar mengupas struktur pembinaan perenggan bagi karangan berbentuk perbincangan, ulasan rencana, atau penulisan isu sosial.</p>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-sliders"></i> Cara Penggunaan</h3>
+                        <p>Bila berhadapan dengan sesuatu topik isu, pemikiran pelajar dibimbing secara teratur melalui tiga soalan utama: Mengapa ia berlaku? Apakah implikasinya? Bagaimana untuk mengatasinya?</p>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-graduation-cap"></i> Contoh Aplikasi</h3>
+                        <div class="pdp-box">
+                            <strong>Isu: Kebanjiran Sisa Plastik Sekali Guna</strong>
+                            <p><em>Punca:</em> Sikap masyarakat yang mahukan kemudahan pantas dan kos pengeluaran beg plastik yang terlalu murah.<br>
+                            <em>Akibat:</em> Pemendapan sisa di dalam sistem perparitan mencetuskan banjir kilat serta kemusnahan hidupan akuatik.<br>
+                            <em>Langkah:</em> Penguatkuasaan undang-undang premis bebas plastik sepenuhnya dan pengenalan inovasi produk bio-degradasi.</p>
+                        </div>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-star"></i> Kepentingan</h3>
+                        <p>Mengelakkan pelajar daripada menulis esei yang terapung-apung tanpa huraian konkrit. Dengan kaedah PAL, jalinan antara sebab dan kesan dipaparkan secara berturutan serta sistematik.</p>
+                    </div>
+                    <div class="step-navigation-footer">
+                        <button class="btn btn-secondary" onclick="showPage('abc1')"><i class="fa-solid fa-angles-left"></i> Sebelumnya: ABC 1</button>
+                        <button class="btn btn-primary" onclick="showPage('abc3')">Berikutnya: ABC 3 <i class="fa-solid fa-angles-right"></i></button>
+                    </div>
+                </div>
+                <div class="sticky-sidebar">
+                    <div class="sidebar-action-title">Aktiviti Modul</div>
+                    <div class="sidebar-buttons">
+                        <button class="btn btn-primary btn-full" onclick="openQuizSubpage('abc2')">📘 KUIZ INTERAKTIF</button>
+                        <button class="btn btn-secondary btn-full" onclick="openAssessmentSubpage('abc2')">📝 PENILAIAN AMALI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-abc3" class="page-container">
+            <div class="page-header-box">
+                <h2>ABC 3: Strategi PMI</h2>
+                <div class="sub-heading">Plus (Baik) • Minus (Buruk) • Interesting (Menarik)</div>
+            </div>
+            <div class="theory-layout">
+                <div class="theory-main-card">
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-compass"></i> Maksud & Fungsi PMI</h3>
+                        <p>Diilhamkan daripada konsep pemikiran lateral Edward de Bono, alat berfikir PMI membimbing pelajar untuk meluaskan persepsi minda sebelum membuat sebarang keputusan muktamad terhadap sesuatu isu kontroversi.</p>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-sliders"></i> Langkah Penggunaan</h3>
+                        <ul>
+                            <li><strong>Plus (P):</strong> Senaraikan semua elemen positif atau keuntungan cadangan tersebut.</li>
+                            <li><strong>Minus (M):</strong> Senaraikan semua elemen negatif, kelemahan, atau kesan buruknya.</li>
+                            <li><strong>Interesting (I):</strong> Senaraikan idea unik atau potensi tersembunyi yang boleh timbul daripada pelaksanaan idea itu.</li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-graduation-cap"></i> Contoh dalam PdP</h3>
+                        <div class="pdp-box">
+                            <strong>Cadangan Isu: Melaksanakan Pembelajaran Kuliah 100% Maya Dari Rumah</strong>
+                            <p><em>Plus:</em> Menjimatkan kos pengangkutan dan masa perjalanan fizikal pelajar.<br>
+                            <em>Minus:</em> Mengurangkan interaksi sosial bersemuka dan meningkatkan risiko gangguan tumpuan.<br>
+                            <em>Interesting:</em> Pelajar terdorong untuk membina portfolio literasi digital kendiri pada usia yang lebih awal.</p>
+                        </div>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-star"></i> Kepentingan</h3>
+                        <p>Mengikis kecenderungan pelajar untuk menolak atau menerima sesuatu idea secara emosional. Ia melatih minda menimbang sesuatu idea radikal secara analitis.</p>
+                    </div>
+                    <div class="step-navigation-footer">
+                        <button class="btn btn-secondary" onclick="showPage('abc2')"><i class="fa-solid fa-angles-left"></i> Sebelumnya: ABC 2</button>
+                        <button class="btn btn-primary" onclick="showPage('abc4')">Berikutnya: ABC 4 <i class="fa-solid fa-angles-right"></i></button>
+                    </div>
+                </div>
+                <div class="sticky-sidebar">
+                    <div class="sidebar-action-title">Aktiviti Modul</div>
+                    <div class="sidebar-buttons">
+                        <button class="btn btn-primary btn-full" onclick="openQuizSubpage('abc3')">📘 KUIZ INTERAKTIF</button>
+                        <button class="btn btn-secondary btn-full" onclick="openAssessmentSubpage('abc3')">📝 PENILAIAN AMALI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-abc4" class="page-container">
+            <div class="page-header-box">
+                <h2>ABC 4: Soalan Mendaki Bukit (SMB)</h2>
+                <div class="sub-heading">Hierarki Kognitif Semakan Taksonomi Bloom</div>
+            </div>
+            <div class="theory-layout">
+                <div class="theory-main-card">
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-compass"></i> Maksud & Hubungan dengan Taksonomi Bloom</h3>
+                        <p>Soalan Mendaki Bukit (SMB) merupakan analogi visual interaktif yang membantu pelajar menstrukturkan soalan atau huraian penulisan mengikut tahap kesukaran pemikiran, menyamai pendakian sebuah bukit dari dasar ke puncak.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-chart-area"></i> Infografik Piramid Kognitif Bloom</h3>
+                        <div class="pyramid-wrapper">
+                            <div class="bloom-pyramid">
+                                <div class="pyramid-tier tier-6">Aras 6: Mencipta (Puncak)</div>
+                                <div class="pyramid-level pyramid-tier tier-5">Aras 5: Menilai</div>
+                                <div class="pyramid-level pyramid-tier tier-4">Aras 4: Menganalisis</div>
+                                <div class="pyramid-level pyramid-tier tier-3">Aras 3: Mengaplikasi</div>
+                                <div class="pyramid-level pyramid-tier tier-2">Aras 2: Memahami</div>
+                                <div class="pyramid-level pyramid-tier tier-1">Aras 1: Mengingat (Dasar)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-sliders"></i> Cara Penggunaan & Contoh</h3>
+                        <p>Pelajar bermula daripada soalan berasaskan fakta asas di dasar bukit (Mengingat) sehinggalah soalan bersifat sintesis rekacipta di puncak bukit (Mencipta).</p>
+                        <div class="pdp-box">
+                            <strong>Aplikasi Topik: Pemeliharaan Warisan Sejarah</strong>
+                            <p><em>Dasar (Mengingat):</em> Apakah tarikh kemerdekaan negara?<br>
+                            <em>Tengah (Menganalisis):</em> Mengapakah benteng kubu lama dibina di pesisir sungai?<br>
+                            <em>Puncak (Mencipta):</em> Reka satu pelan kempen digital bagi mempopularkan tapak warisan tempatan kepada pelancong asing.</p>
+                        </div>
+                    </div>
+                    <div class="content-section">
+                        <h3><i class="fa-solid fa-star"></i> Kepentingan</h3>
+                        <p>Memastikan kepelbagaian aras tugasan di dalam bilik darjah berjalan lancar, membolehkan guru memandu pelajar beralih daripada pemikiran LOTS (Low Order Thinking Skills) kepada HOTS/KBAT.</p>
+                    </div>
+                    <div class="step-navigation-footer">
+                        <button class="btn btn-secondary" onclick="showPage('abc3')"><i class="fa-solid fa-angles-left"></i> Sebelumnya: ABC 3</button>
+                        <button class="btn btn-secondary" onclick="showPage('home')"><i class="fa-solid fa-house"></i> Back to Home</button>
+                    </div>
+                </div>
+                <div class="sticky-sidebar">
+                    <div class="sidebar-action-title">Aktiviti Modul</div>
+                    <div class="sidebar-buttons">
+                        <button class="btn btn-primary btn-full" onclick="openQuizSubpage('abc4')">📘 KUIZ INTERAKTIF</button>
+                        <button class="btn btn-secondary btn-full" onclick="openAssessmentSubpage('abc4')">📝 PENILAIAN AMALI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-subpage" class="page-container">
+            <div class="page-header-box">
+                <h2 id="quiz-title">Kuiz Interaktif</h2>
+                <div class="sub-heading">Uji Penguasaan Kognitif Alat Berfikir</div>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-status-bar">
+                    <div class="quiz-status-meta">
+                        <span id="quiz-question-counter">Soalan Dijawab: 0 / 10</span>
+                        <span id="quiz-percent">0% Lengkap</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="quiz-progress-indicator"></div>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-target">
+                    </div>
+
+                <div class="score-view-box" id="quiz-score-board">
+                    <h4>Keputusan Kuiz Anda</h4>
+                    <div class="score-num" id="quiz-final-score">0 / 10</div>
+                    <p id="quiz-feedback-msg" style="margin-bottom: 0; font-weight: 500;"></p>
+                </div>
+
+                <div class="step-navigation-footer" style="margin-top: 30px;">
+                    <button class="btn btn-secondary" id="quiz-back-btn" onclick="returnToModule()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Teori</button>
+                    <button class="btn btn-primary" id="quiz-submit-action" onclick="checkQuizAnswers()">Semak Keputusan <i class="fa-solid fa-square-check"></i></button>
+                    <button class="btn btn-secondary" id="quiz-retry-action" onclick="restartCurrentQuiz()" style="display: none;"><i class="fa-solid fa-rotate-right"></i> Cuba Lagi</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="assessment-subpage" class="page-container">
+            <div class="page-header-box">
+                <h2 id="assessment-title">Penilaian Amali</h2>
+                <div class="sub-heading">Aktiviti Aplikasi & Tugasan Refleksi Esei</div>
+            </div>
+
+            <div class="assessment-container">
+                <div class="activity-prompt" id="assessment-prompt-text">
+                    </div>
+
+                <form id="assessment-submission-form" onsubmit="handleAssessmentSubmit(event)">
+                    <div class="input-group">
+                        <label for="student-response">Sila tulis jawapan ulasan komprehensif anda di bawah:</label>
+                        <textarea id="student-response" required placeholder="Taip jawapan tugasan anda secara berstruktur menggunakan teknik yang dipelajari..."></textarea>
+                    </div>
+                    
+                    <div class="step-navigation-footer">
+                        <button class="btn btn-secondary" type="button" onclick="returnToModule()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Teori</button>
+                        <button class="btn btn-primary" type="submit">Hantar Tugasan Amali <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="modal-overlay" id="global-popup">
+        <div class="modal-window">
+            <div class="modal-icon-container">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4>Tugasan Diterima</h4>
+            <p>Tahniah! Refleksi pemikiran anda telah berjaya dihantar ke sistem frontend portal pendidikan.</p>
+            <button class="btn btn-primary" onclick="closePopup()">Tutup</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-logo">Objek Pembelajaran Digital (OPD)</div>
+        <div class="footer-tag">Alat Berfikir Cemerlang (ABC)</div>
+        <div class="footer-copy">&copy; 2026 Dibangunkan untuk tujuan pendidikan dan pengajaran sastera Bahasa Melayu.</div>
+    </footer>
+
+    <script>
+        // Pangkalan Data Bank Kuiz Lengkap (40 Soalan)
+        const quizDatabase = {
+            abc1: [
+                { q: "Apakah maksud huruf 'S' dalam akronim matriks analisis SWOT?", o: ["Sintesis", "Semantik", "Strengths (Kekuatan)", "Sistem"], a: 2 },
+                { q: "Manakah antara berikut diklasifikasikan sebagai elemen penilaian persekitaran LUARAN?", o: ["Kekuatan dan Kelemahan", "Peluang dan Ancaman", "Kekuatan dan Peluang", "Kelemahan dan Ancaman"], a: 1 },
+                { q: "Isu 'kurang sumber bahan rujukan fizikal di perpustakaan sekolah' dikategorikan sebagai...", o: ["Kekuatan", "Kelemahan", "Peluang", "Ancaman"], a: 1 },
+                { q: "Bagaimanakah elemen 'Opportunities' (Peluang) boleh dimanfaatkan oleh seorang pelajar?", o: ["Mengabaikan cabaran luaran", "Menggunakan kelebihan fasiliti digital pihak luar untuk belajar", "Meniru jawapan rakan", "Menolak pembaharuan"], a: 1 },
+                { q: "Ancaman (Threats) dalam konteks pembelajaran merujuk kepada aspek...", o: ["Kelebihan sedia ada", "Faktor dalaman diri", "Faktor risiko luaran yang boleh menjejaskan prestasi", "Bantuan kewangan"], a: 2 },
+                { q: "Mengapakah analisis SWOT digunakan dalam pengajaran penulisan Bahasa Melayu?", o: ["Supaya esei menjadi sangat pendek", "Untuk melatih pelajar menimbang isu secara seimbang dan holistik", "Untuk menghafal ejaan kata", "Menghapuskan format karangan"], a: 1 },
+                { q: "Jika sebuah sekolah mendapat tajaan komputer riba daripada syarikat korporat, ia dikira sebagai...", o: ["Kekuatan", "Kelemahan", "Peluang", "Ancaman"], a: 2 },
+                { q: "Apakah tindakan terbaik selepas mengetahui 'Kelemahan' (Weaknesses) diri dalam subjek bahasa?", o: ["Membiarkan sahaja tanpa tindakan", "Merangka strategi intervensi untuk membaiki kelemahan tersebut", "Menukar subjek lain", "Menyalahkan sistem peperiksaan"], a: 1 },
+                { q: "Kuadran SWOT manakah yang menilai faktor positif dalaman?", o: ["Strengths", "Weaknesses", "Opportunities", "Threats"], a: 0 },
+                { q: "Analisis SWOT mula diadaptasi daripada domain sains pengurusan apa?", o: ["Pengurusan Sisa", "Pengurusan Kewangan", "Perancangan Strategik Organisasi", "Sains Sukan"], a: 2 }
+            ],
+            abc2: [
+                { q: "Apakah huraian terperinci bagi akronim teknik berfikir PAL?", o: ["Pemerhatian, Analisis, Laporan", "Punca, Akibat, Langkah", "Penceritaan, Aplikasi, Latihan", "Panduan, Arahan, Lampiran"], a: 1 },
+                { q: "Di dalam struktur perenggan esei karangan, 'Punca' berfungsi untuk menjawab soalan...", o: ["Bagaimanakah cara penyelesaian?", "Apakah kesan buruk?", "Mengapakah isu tersebut berlaku?", "Bila ia terjadi?"], a: 2 },
+                { q: "Manakah contoh 'Akibat' bagi isu pencemaran sungai akibat pembuangan sisa kilang?", o: ["Penguatkuasaan undang-undang komposit", "Kemusnahan ekosistem akuatik dan krisis air bersih", "Kempen cintai sungai kita", "Sikap pengusaha kilang rakus"], a: 1 },
+                { q: "Komponen 'Langkah' dalam kaedah PAL berfokus kepada...", o: ["Menuding kesalahan pihak lain", "Mengira kerugian kos", "Mengemukakan cadangan solusi konkrit dan tindakan", "Menceritakan sejarah lampau"], a: 2 },
+                { q: "Teknik PAL paling sesuai diaplikasikan untuk penulisan esei jenis apa?", o: ["Karangan berformat cereka/imaginatif", "Karangan jenis perbincangan isu/fakta", "Surat kiriman tidak rasmi", "Sajak dan puisi"], a: 1 },
+                { q: "Apakah akibatnya jika aspek 'Langkah' ditinggalkan dalam kupasan karangan?", o: ["Esei menjadi terlalu panjang", "Penulisan kelihatan kritikal tetapi gagal menawarkan jalan penyelesaian", "Esei akan mendapat markah penuh", "Format menjadi salah"], a: 1 },
+                { q: "Sikap remaja memandu tanpa lesen adalah contoh bagi komponen...", o: ["Punca", "Akibat", "Langkah", "Rujukan"], a: 0 },
+                { q: "Peningkatan kadar obesiti dalam kalangan murid merupakan 'Akibat' daripada punca...", o: ["Amalan bersukan setiap hari", "Pengambilan makanan tinggi gula dan kurang bersenam", "Kempen gaya hidup sihat", "Tidur yang cukup"], a: 1 },
+                { q: "Siapakah yang selalunya menjadi ejen pelaksana dalam komponen 'Langkah'?", o: ["Pihak kerajaan sahaja", "Individu, keluarga, masyarakat, dan pihak berkuasa secara kolektif", "Pelancong asing", "Murid sekolah sahaja"], a: 1 },
+                { q: "Bagaimanakah susunan pemikiran PAL membantu aliran penulisan esei?", o: ["Menjadikan penulisan berterabur", "Menjamin aliran koheren berturutan dari sebab ke kesan dan solusi", "Menghapuskan keperluan perenggan", "Memperbanyak kesalahan bahasa"], a: 1 }
+            ],
+            abc3: [
+                { q: "Apakah yang dimaksudkan dengan huruf 'M' di dalam kaedah pemikiran kritis PMI?", o: ["Medium", "Minus (Kelemahan/Kesan Negatif)", "Modul", "Metodologi"], a: 1 },
+                { q: "Apakah peranan utama bahagian 'Interesting' (Menarik) dalam PMI?", o: ["Menyenaraikan keburukan idea", "Meneroka potensi unik atau implikasi luar jangka yang kreatif", "Menolak idea tersebut bulat-bulat", "Mengulang isi pertama"], a: 1 },
+                { q: "Siapakah tokoh pelopor pemikiran lateral yang mengilhamkan kaedah PMI?", o: ["Jean Piaget", "Edward de Bono", "Benjamin Bloom", "Lev Vygotsky"], a: 1 },
+                { q: "Di bawah lajur 'Plus', apakah jenis maklumat yang patut ditulis oleh pelajar?", o: ["Semua risiko kegagalan", "Kelebihan, faedah, dan impak positif idea", "Cadangan bajet kos", "Luahan perasaan tidak puas hati"], a: 1 },
+                { q: "Mengapakah teknik PMI amat efektif sebelum seseorang membuat keputusan besar?", o: ["Sebab ia memaksa minda meneliti pro, kontra, dan keunikan tanpa emosi", "Sebab ia mempercepatkan keputusan dalam satu saat", "Sebab ia menolak semua idea baru", "Sebab ia mengikut pilihan majoriti"], a: 0 },
+                { q: "Jika kita membincangkan idea 'Kereta terbang untuk semua orang', manakah aspek 'Minus'?", o: ["Menjimatkan masa perjalanan atas jalan", "Kos penyelenggaraan yang terlampau tinggi dan risiko kemalangan udara", "Kelihatan sangat canggih", "Mengurangkan kesesakan jalan raya"], a: 1 },
+                { q: "Aspek 'Interesting' bagi idea 'Sekolah tanpa peperiksaan bertulis' ialah...", o: ["Murid terpaksa ponteng sekolah", "Melihat bagaimana cara alternatif mengukur potensi bakat semula jadi murid", "Guru tidak perlu bekerja", "Buku teks dibakar"], a: 1 },
+                { q: "Apakah fokus utama lajur 'Plus' (P)?", o: ["Kerugian", "Kebaikan/Kelebihan", "Idea Neutral", "Kritikan"], a: 1 },
+                { q: "Berapakah jumlah dimensi pandangan yang diperiksa dalam kaedah PMI?", o: ["Satu dimensi", "Dua dimensi", "Tiga dimensi (Plus, Minus, Interesting)", "Empat dimensi"], a: 2 },
+                { q: "Bagaimanakah PMI membantu pelajar dalam ujian bertutur/lisan?", o: ["Menjadikan pelajar membisu", "Membantu meluahkan hujah spontan yang matang dan tersusun dari pelbagai sudut", "Meningkatkan kelajuan suara", "Meniru dialek asing"], a: 1 }
+            ],
+            abc4: [
+                { q: "Apakah hubungan utama Soalan Mendaki Bukit (SMB) dengan domain pendidikan?", o: ["Teori Tingkah Laku", "Hierarki Kognitif Taksonomi Bloom Semakan Semula", "Sains Sukan Negara", "Teori Komunikasi Visual"], a: 1 },
+                { q: "Berapakah jumlah aras kognitif keseluruhan yang terkandung di dalam Taksonomi Bloom?", o: ["4 aras", "5 aras", "6 aras", "7 aras"], a: 2 },
+                { q: "Apakah aras kognitif yang terletak pada kedudukan PALING DASAR (paling rendah)?", o: ["Memahami", "Mengingat", "Mengaplikasi", "Mencipta"], a: 1 },
+                { q: "Manakah antara berikut merupakan kata kerja aksi bagi peringkat tertinggi 'Mencipta'?", o: ["Menyatakan", "Melabel", "Mereka bentuk / Menggubah", "Menyalin semula"], a: 2 },
+                { q: "Soalan 'Mengapakah watak utama mengambil keputusan melarikan diri?' berada pada aras...", o: ["Mengingat", "Mengaplikasi", "Menganalisis", "Menghafal"], a: 2 },
+                { q: "Apakah maksud aras kognitif 'Menilai' (Evaluating)?", o: ["Mengingat tarikh penting", "Membuat pertimbangan, kritikan, atau justifikasi berasaskan kriteria tertentu", "Membina model bangunan baru", "Melukis gambar rajah"], a: 1 },
+                { q: "Aras kognitif manakah yang menuntut murid menggunakan konsep dalam situasi baru?", o: ["Mengingat", "Memahami", "Mengaplikasi", "Mencipta"], a: 2 },
+                { q: "Di dalam SMB, mengapakah aras tinggi diibaratkan seperti 'Puncak Bukit'?", o: ["Sebab tiada siapa boleh menjawabnya", "Kerana ia memerlukan pemikiran aras tinggi (KBAT) dan usaha kognitif yang mendalam", "Kerana ia khusus untuk guru sahaja", "Sebab ia melibatkan aktiviti luar bilik darjah"], a: 1 },
+                { q: "Kata tugas 'Jelaskan maksud frasa di atas menggunakan ayat sendiri' merujuk aras...", o: ["Mengingat", "Memahami", "Mencipta", "Menilai"], a: 1 },
+                { q: "Apakah objektif utama guru menyusun aktiviti PdP mengikut struktur SMB?", o: ["Memastikan murid gagal ujian", "Membimbing perkembangan berfikir murid berperingkat daripada LOTS ke HOTS", "Menghabiskan silabus dalam sehari", "Mengurangkan pemberian latihan"], a: 1 }
+            ]
+        };
+
+        // Bank Data Prompt Aktiviti Penilaian Amali
+        const assessmentPrompts = {
+            abc1: "<h4>Tugasan Amali SWOT:</h4><p>Baca rencana mengenai 'Impak Pembelajaran Digital Negara'. Sila tuliskan satu analisis SWOT lengkap yang mengandungi sekurang-kurangnya 2 isi bagi setiap kuadran (Kekuatan, Kelemahan, Peluang, Ancaman) berdasarkan pengamatan anda terhadap sistem persekolahan semasa.</p>",
+            abc2: "<h4>Tugasan Amali PAL:</h4><p>Bincangkan isu 'Kesesakan Lalu Lintas di Kawasan Bandar Utama'. Rangka satu ulasan berstruktur PAL (Punca mengapa ia sukar dibendung, Akibat buruk terhadap kualiti hidup masyarakat, dan Langkah drastik intervensi yang wajib diambil oleh kementerian pengangkutan).</p>",
+            abc3: "<h4>Tugasan Amali PMI:</h4><p>Berikan penilaian kritis anda mengenai cadangan: 'Pemberian elaun bulanan sara hidup terus kepada murid sekolah'. Sila cerakinkan argumen anda ke dalam format perenggan berasaskan analisis elemen Plus (Kebaikan), Minus (Keburukan), dan elemen Interesting (Impak unik jangka panjang).</p>",
+            abc4: "<h4>Tugasan Amali SMB:</h4><p>Pilih sebuah cerpen atau novel komponen sastera (KOMSAS) yang telah anda pelajari. Bina 3 soalan berperingkat berdasarkan teknik Soalan Mendaki Bukit (1 Soalan Aras Rendah: Memahami, 1 Soalan Aras Sederhana: Menganalisis, dan 1 Soalan Aras Tinggi: Menilai/Mencipta).</p>"
+        };
+
+        // State Manager Aplikasi SPA
+        let currentActiveModule = 'abc1';
+        let currentQuizData = [];
+        let userQuizAnswers = {};
+
+        // Melaksanakan Penutupan Skrin Semasa DOM Selesai Dimuatkan
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                loader.style.opacity = 0;
+                setTimeout(() => loader.style.display = 'none', 600);
+            }, 800);
+            
+            // Paparkan Halaman Utama sebagai default awal
+            showPage('home');
+            setupRippleEffect();
+        });
+
+        // Pengendali Mekanisma Tukar Halaman SPA Engine
+        function showPage(pageId) {
+            // Sembunyikan semua wadah halaman
+            const pages = document.querySelectorAll('.page-container');
+            pages.forEach(p => p.classList.remove('active-page'));
+
+            // Aktifkan halaman sasaran
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active-page');
+            } else {
+                // Untuk kes subpages dinamik kuiz/penilaian yang berkongsi layout
+                document.getElementById(pageId).classList.add('active-page');
+            }
+
+            // Kemaskini Menu Navigasi Aktif Visual
+            const navLinks = document.querySelectorAll('.navbar-links a');
+            navLinks.forEach(link => link.classList.remove('active-nav'));
+            
+            const activeNavLink = document.getElementById(`nav-${pageId}`);
+            if (activeNavLink) activeNavLink.classList.add('active-nav');
+
+            // Kemaskini Rentetan Jejak Breadcrumbs
+            updateBreadcrumbs(pageId);
+            
+            // Tutup menu mobil sekiranya terbuka
+            document.getElementById('nav-menu').classList.remove('mobile-open');
+            
+            // Skrol ke atas secara automatik demi keselesaan UI/UX
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Pengendali Kemaskini Breadcrumbs
+        function updateBreadcrumbs(pageId) {
+            const activeCrumb = document.getElementById('breadcrumb-active');
+            
+            if (pageId === 'home') {
+                activeCrumb.innerText = "Dashboard";
+            } else if (pageId === 'abc1') {
+                activeCrumb.innerText = "ABC 1 (SWOT)";
+            } else if (pageId === 'abc2') {
+                activeCrumb.innerText = "ABC 2 (PAL)";
+            } else if (pageId === 'abc3') {
+                activeCrumb.innerText = "ABC 3 (PMI)";
+            } else if (pageId === 'abc4') {
+                activeCrumb.innerText = "ABC 4 (SMB)";
+            } else if (pageId === 'quiz-subpage') {
+                activeCrumb.innerText = `${currentActiveModule.toUpperCase()} - Kuiz Interaktif`;
+            } else if (pageId === 'assessment-subpage') {
+                activeCrumb.innerText = `${currentActiveModule.toUpperCase()} - Penilaian Amali`;
+            }
+        }
+
+        // Mengawal Menu Navigasi Responsif Telefon
+        function toggleMobileNav() {
+            document.getElementById('nav-menu').classList.toggle('mobile-open');
+        }
+
+        // Pautan Balik Dinamik ke Modul Teori Induk
+        function returnToModule() {
+            showPage(currentActiveModule);
+        }
+
+        // ==========================================================================
+        // SISTEM LOGIK SUBPAGE KUIZ INTERAKTIF
+        // ==========================================================================
+        function openQuizSubpage(moduleId) {
+            currentActiveModule = moduleId;
+            currentQuizData = quizDatabase[moduleId];
+            userQuizAnswers = {};
+            
+            // Kemaskini Tajuk Elemen Subpage Kuiz
+            document.getElementById('quiz-title').innerText = `Kuiz Penguasaan Kognitif: ${moduleId.toUpperCase()}`;
+            
+            // Reset Status UI Kemajuan Bar
+            updateQuizProgressUI();
+            
+            // Sembunyikan Papan Skor dan Selaras Butang Tindakan
+            document.getElementById('quiz-score-board').style.display = 'none';
+            document.getElementById('quiz-submit-action').style.display = 'inline-flex';
+            document.getElementById('quiz-retry-action').style.display = 'none';
+            
+            // Suntik Elemen Kad Soalan Secara Dinamik ke HTML DOM
+            const container = document.getElementById('quiz-questions-target');
+            container.innerHTML = '';
+            
+            currentQuizData.forEach((item, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                let optionsHTML = '';
+                item.o.forEach((opt, optIdx) => {
+                    optionsHTML += `
+                        <label class="option-label" id="label-${index}-${optIdx}">
+                            <input type="radio" name="question-${index}" value="${optIdx}" onclick="registerAnswer(${index}, ${optIdx})">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+                
+                questionCard.innerHTML = `
+                    <div class="question-text">Soalan ${index + 1}: ${item.q}</div>
+                    <div class="options-list">${optionsHTML}</div>
+                `;
+                container.appendChild(questionCard);
+            });
+            
+            showPage('quiz-subpage');
+        }
+
+        function registerAnswer(questionIndex, selectedOptionIndex) {
+            userQuizAnswers[questionIndex] = selectedOptionIndex;
+            updateQuizProgressUI();
+        }
+
+        function updateQuizProgressUI() {
+            const answeredCount = Object.keys(userQuizAnswers).length;
+            const totalQuestions = 10;
+            const percentage = Math.round((answeredCount / totalQuestions) * 100);
+            
+            document.getElementById('quiz-question-counter').innerText = `Soalan Dijawab: ${answeredCount} / ${totalQuestions}`;
+            document.getElementById('quiz-percent').innerText = `${percentage}% Lengkap`;
+            document.getElementById('quiz-progress-indicator').style.width = `${percentage}%`;
+        }
+
+        function checkQuizAnswers() {
+            const answeredCount = Object.keys(userQuizAnswers).length;
+            if (answeredCount < 10) {
+                alert("Sila jawab semua 10 soalan objektif sebelum menekan butang semak keputusan.");
+                return;
+            }
+            
+            let correctScore = 0;
+            
+            currentQuizData.forEach((item, index) => {
+                const userAns = userQuizAnswers[index];
+                const correctAns = item.a;
+                
+                // Reset penggredan warna visual label radio
+                for(let i=0; i<4; i++) {
+                    document.getElementById(`label-${index}-${i}`).style.background = 'var(--cream)';
+                    document.getElementById(`label-${index}-${i}`).style.borderColor = 'transparent';
+                }
+                
+                if (userAns === correctAns) {
+                    correctScore++;
+                    document.getElementById(`label-${index}-${userAns}`).style.background = '#E8F5E9';
+                    document.getElementById(`label-${index}-${userAns}`).style.borderColor = 'var(--sage-green)';
+                } else {
+                    // Merahkan jawapan pengguna yang salah, hijaukan jawapan skema sistem yang betul
+                    document.getElementById(`label-${index}-${userAns}`).style.background = '#FFEBEE';
+                    document.getElementById(`label-${index}-${userAns}`).style.borderColor = 'var(--blush-pink)';
+                    document.getElementById(`label-${index}-${correctAns}`).style.background = '#E8F5E9';
+                    document.getElementById(`label-${index}-${correctAns}`).style.borderColor = 'var(--sage-green)';
+                }
+            });
+            
+            // Paparkan Papan Paparan Markah Automatik Akhir
+            const scorePanel = document.getElementById('quiz-score-board');
+            scorePanel.style.display = 'block';
+            document.getElementById('quiz-final-score').innerText = `${correctScore} / 10`;
+            
+            let feedbackText = "";
+            if (correctScore >= 8) feedbackText = "Cemerlang! Tahap pemikiran kritis anda berada pada tahap cemerlang.";
+            else if (correctScore >= 5) feedbackText = "Baik. Anda memahami asas konsep alat berfikir ini.";
+            else feedbackText = "Kurang memuaskan. Sila baca kembali penerangan modul teori.";
+            
+            document.getElementById('quiz-feedback-msg').innerText = feedbackText;
+            
+            // Tukar Butang Kawalan UI
+            document.getElementById('quiz-submit-action').style.display = 'none';
+            document.getElementById('quiz-retry-action').style.display = 'inline-flex';
+            
+            // Skrol automatik ke kedudukan keputusan markah
+            scorePanel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartCurrentQuiz() {
+            openQuizSubpage(currentActiveModule);
+        }
+
+        // ==========================================================================
+        // SISTEM LOGIK SUBPAGE PENILAIAN & RESPONS
+        // ==========================================================================
+        function openAssessmentSubpage(moduleId) {
+            currentActiveModule = moduleId;
+            
+            document.getElementById('assessment-title').innerText = `Penilaian Prestasi Amali: ${moduleId.toUpperCase()}`;
+            document.getElementById('assessment-prompt-text').innerHTML = assessmentPrompts[moduleId];
+            document.getElementById('student-response').value = '';
+            
+            showPage('assessment-subpage');
+        }
+
+        function handleAssessmentSubmit(event) {
+            event.preventDefault(); // Menghalang muat semula pelayar fizikal
+            
+            // Membuka Popup Dialog Kejayaan
+            document.getElementById('global-popup').classList.add('modal-open');
+        }
+
+        function closePopup() {
+            document.getElementById('global-popup').classList.remove('modal-open');
+            // Bawa pengguna kembali ke modul pengajian induk selepas pengesahan hantar dilakukan
+            returnToModule();
+        }
+
+        // ==========================================================================
+        // RIPPLE BUTTON ANIMATION EFFECTS ENGINE
+        // ==========================================================================
+        function setupRippleEffect() {
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.classList.contains('btn')) {
+                    const btn = e.target;
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple-effect';
+                    
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    
+                    btn.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
